@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Haven Nursery - Premium Plant Seeds & Plants</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation (Loaded from separate file) -->
+    <div id="navbar-container"></div>
+
+    <!-- Hero Section with 3D Visualization -->
+    <section id="home" class="hero-section position-relative overflow-hidden">
+        <div class="container">
+            <div class="row align-items-center min-vh-100 py-5">
+                <div class="col-lg-6">
+                    <div class="hero-content text-white">
+                        <h1 class="display-3 fw-bold mb-4 animate-fade-in" style="font-family: 'Playfair Display', serif;">
+                            Nurture Nature,<br>Grow Dreams
+                        </h1>
+                        <p class="lead mb-4 animate-fade-in-delay-1">
+                            Premium Quality Seeds & Plants for Your Garden Paradise
+                        </p>
+                        <p class="mb-4 animate-fade-in-delay-2">
+                            Discover our extensive collection of organic, non-GMO seeds and live plants. 
+                            From vibrant flowers to nutritious vegetables, we have everything to help your garden flourish.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap animate-fade-in-delay-3">
+                            <a href="#gallery" class="btn btn-light btn-lg rounded-pill px-5">Explore Collection</a>
+                            <a href="#trending" class="btn btn-outline-light btn-lg rounded-pill px-5">Trending Plants</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <!-- 3D Plant/Seed Visualization -->
+                    <div id="threejs-container" class="threejs-wrapper"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Floating Plant Animations -->
+        <div class="floating-plants">
+            <div class="floating-plant" style="left: 10%; top: 20%; animation-delay: 0s;">🌿</div>
+            <div class="floating-plant" style="right: 15%; top: 30%; animation-delay: 2s;">🍃</div>
+            <div class="floating-plant" style="left: 20%; bottom: 25%; animation-delay: 4s;">🌱</div>
+            <div class="floating-plant" style="right: 10%; bottom: 15%; animation-delay: 6s;">🌿</div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 section-title" style="font-family: 'Playfair Display', serif; color: #2d5016;">
+                    Seed Gallery
+                </h2>
+                <p class="lead text-muted">Browse our premium collection of plant seeds</p>
+            </div>
+            
+            <!-- 3D Plant Pot Visualization -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="text-center mb-4">
+                        <h3 class="h4 fw-bold" style="color: #2d5016;">Watch Your Garden Grow</h3>
+                    </div>
+                    <div id="plant-pot-container" class="plant-pot-wrapper mx-auto"></div>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="card gallery-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-5 gallery-item-vegetable">
+                            <div class="seed-category mb-4" style="font-size: 5rem;">🥕</div>
+                            <h4 class="fw-bold mb-3">Vegetable Seeds</h4>
+                            <p class="text-muted">Fresh, organic vegetables for your kitchen garden</p>
+                            <a href="#" class="btn btn-outline-success rounded-pill">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card gallery-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-5 gallery-item-flower">
+                            <div class="seed-category mb-4" style="font-size: 5rem;">🌸</div>
+                            <h4 class="fw-bold mb-3">Flower Seeds</h4>
+                            <p class="text-muted">Beautiful blooms to brighten your garden</p>
+                            <a href="#" class="btn btn-outline-success rounded-pill">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card gallery-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-5 gallery-item-herb">
+                            <div class="seed-category mb-4" style="font-size: 5rem;">🌿</div>
+                            <h4 class="fw-bold mb-3">Herb Seeds</h4>
+                            <p class="text-muted">Aromatic herbs for culinary delights</p>
+                            <a href="#" class="btn btn-outline-success rounded-pill">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card gallery-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-5 gallery-item-fruit">
+                            <div class="seed-category mb-4" style="font-size: 5rem;">🍓</div>
+                            <h4 class="fw-bold mb-3">Fruit Seeds</h4>
+                            <p class="text-muted">Sweet fruits for your backyard orchard</p>
+                            <a href="#" class="btn btn-outline-success rounded-pill">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card gallery-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-5 gallery-item-tree">
+                            <div class="seed-category mb-4" style="font-size: 5rem;">🌳</div>
+                            <h4 class="fw-bold mb-3">Tree Seeds</h4>
+                            <p class="text-muted">Majestic trees for lasting beauty</p>
+                            <a href="#" class="btn btn-outline-success rounded-pill">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card gallery-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-5 gallery-item-exotic">
+                            <div class="seed-category mb-4" style="font-size: 5rem;">🌺</div>
+                            <h4 class="fw-bold mb-3">Exotic Plants</h4>
+                            <p class="text-muted">Unique and rare varieties</p>
+                            <a href="#" class="btn btn-outline-success rounded-pill">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Plants Carousel Section -->
+    <section id="trending" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 section-title" style="font-family: 'Playfair Display', serif; color: #2d5016;">
+                    Latest Trending Plants
+                </h2>
+                <p class="lead text-muted">Discover our most popular plants loved by gardeners</p>
+            </div>
+            
+            <!-- Bootstrap Carousel -->
+            <div id="trendingPlantsCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#trendingPlantsCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                    <button type="button" data-bs-target="#trendingPlantsCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#trendingPlantsCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#trendingPlantsCarousel" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#trendingPlantsCarousel" data-bs-slide-to="4"></button>
+                </div>
+                <div class="carousel-inner">
+                    <!-- Plant 1: Monstera Deliciosa -->
+                    <div class="carousel-item active">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="plant-image-wrapper">
+                                    <div class="plant-emoji">🌿</div>
+                                    <div class="plant-glow"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="plant-details p-4">
+                                    <h3 class="display-6 fw-bold mb-3" style="color: #2d5016;">Monstera Deliciosa</h3>
+                                    <div class="plant-specs mb-4">
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-sun-fill text-warning me-2"></i>
+                                            <strong>Light:</strong> Bright Indirect Light
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-droplet-fill text-primary me-2"></i>
+                                            <strong>Water:</strong> Once a week
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-thermometer-half text-info me-2"></i>
+                                            <strong>Temperature:</strong> 18-27°C
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-shield-check text-success me-2"></i>
+                                            <strong>Care Level:</strong> Low Maintenance
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-airplane-fill text-secondary me-2"></i>
+                                            <strong>Air Purifying:</strong> Yes
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-4">
+                                        <div class="rating me-3">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <span class="ms-2">4.8 (234 reviews)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3">
+                                        <span class="h4 mb-0 text-success fw-bold">₹1,399</span>
+                                        <span class="text-muted text-decoration-line-through align-self-center">₹1,849</span>
+                                    </div>
+                                    <button class="btn btn-success btn-lg rounded-pill mt-4 px-5">
+                                        <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Plant 2: Snake Plant -->
+                    <div class="carousel-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="plant-image-wrapper">
+                                    <div class="plant-emoji">🌱</div>
+                                    <div class="plant-glow"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="plant-details p-4">
+                                    <h3 class="display-6 fw-bold mb-3" style="color: #2d5016;">Snake Plant (Golden Hahnii)</h3>
+                                    <div class="plant-specs mb-4">
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-sun-fill text-warning me-2"></i>
+                                            <strong>Light:</strong> Low to Bright Indirect
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-droplet-fill text-primary me-2"></i>
+                                            <strong>Water:</strong> Once every 2 weeks
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-thermometer-half text-info me-2"></i>
+                                            <strong>Temperature:</strong> 15-30°C
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-shield-check text-success me-2"></i>
+                                            <strong>Care Level:</strong> Very Easy
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-airplane-fill text-secondary me-2"></i>
+                                            <strong>Air Purifying:</strong> Excellent
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-4">
+                                        <div class="rating me-3">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-half text-warning"></i>
+                                            <span class="ms-2">4.9 (189 reviews)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3">
+                                        <span class="h4 mb-0 text-success fw-bold">₹299</span>
+                                        <span class="text-muted text-decoration-line-through align-self-center">₹560</span>
+                                    </div>
+                                    <button class="btn btn-success btn-lg rounded-pill mt-4 px-5">
+                                        <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Plant 3: Peace Lily -->
+                    <div class="carousel-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="plant-image-wrapper">
+                                    <div class="plant-emoji">🌸</div>
+                                    <div class="plant-glow"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="plant-details p-4">
+                                    <h3 class="display-6 fw-bold mb-3" style="color: #2d5016;">Peace Lily</h3>
+                                    <div class="plant-specs mb-4">
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-sun-fill text-warning me-2"></i>
+                                            <strong>Light:</strong> Low to Medium Indirect
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-droplet-fill text-primary me-2"></i>
+                                            <strong>Water:</strong> Once a week
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-thermometer-half text-info me-2"></i>
+                                            <strong>Temperature:</strong> 18-25°C
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-shield-check text-success me-2"></i>
+                                            <strong>Care Level:</strong> Easy
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-airplane-fill text-secondary me-2"></i>
+                                            <strong>Air Purifying:</strong> Yes (Vastu Friendly)
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-4">
+                                        <div class="rating me-3">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <span class="ms-2">4.8 (398 reviews)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3">
+                                        <span class="h4 mb-0 text-success fw-bold">₹249</span>
+                                        <span class="text-muted text-decoration-line-through align-self-center">₹399</span>
+                                    </div>
+                                    <button class="btn btn-success btn-lg rounded-pill mt-4 px-5">
+                                        <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Plant 4: Areca Palm -->
+                    <div class="carousel-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="plant-image-wrapper">
+                                    <div class="plant-emoji">🌴</div>
+                                    <div class="plant-glow"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="plant-details p-4">
+                                    <h3 class="display-6 fw-bold mb-3" style="color: #2d5016;">Areca Palm XL</h3>
+                                    <div class="plant-specs mb-4">
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-sun-fill text-warning me-2"></i>
+                                            <strong>Light:</strong> Bright Indirect Light
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-droplet-fill text-primary me-2"></i>
+                                            <strong>Water:</strong> Twice a week
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-thermometer-half text-info me-2"></i>
+                                            <strong>Temperature:</strong> 20-28°C
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-shield-check text-success me-2"></i>
+                                            <strong>Care Level:</strong> Medium
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-heart-fill text-danger me-2"></i>
+                                            <strong>Pet Friendly:</strong> Yes
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-4">
+                                        <div class="rating me-3">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <span class="ms-2">5.0 (24 reviews)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3">
+                                        <span class="h4 mb-0 text-success fw-bold">₹1,999</span>
+                                        <span class="text-muted text-decoration-line-through align-self-center">₹2,999</span>
+                                    </div>
+                                    <button class="btn btn-success btn-lg rounded-pill mt-4 px-5">
+                                        <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Plant 5: Lucky Bamboo -->
+                    <div class="carousel-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="plant-image-wrapper">
+                                    <div class="plant-emoji">🎋</div>
+                                    <div class="plant-glow"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="plant-details p-4">
+                                    <h3 class="display-6 fw-bold mb-3" style="color: #2d5016;">Lucky Bamboo (3 Layer)</h3>
+                                    <div class="plant-specs mb-4">
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-sun-fill text-warning me-2"></i>
+                                            <strong>Light:</strong> Low to Medium Light
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-droplet-fill text-primary me-2"></i>
+                                            <strong>Water:</strong> Keep roots in water
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-thermometer-half text-info me-2"></i>
+                                            <strong>Temperature:</strong> 18-25°C
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-shield-check text-success me-2"></i>
+                                            <strong>Care Level:</strong> Very Easy
+                                        </div>
+                                        <div class="spec-item mb-3">
+                                            <i class="bi bi-star-fill text-warning me-2"></i>
+                                            <strong>Vastu Friendly:</strong> Yes
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-4">
+                                        <div class="rating me-3">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-half text-warning"></i>
+                                            <span class="ms-2">4.8 (188 reviews)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3">
+                                        <span class="h4 mb-0 text-success fw-bold">₹349</span>
+                                        <span class="text-muted text-decoration-line-through align-self-center">₹499</span>
+                                    </div>
+                                    <button class="btn btn-success btn-lg rounded-pill mt-4 px-5">
+                                        <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#trendingPlantsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#trendingPlantsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 section-title" style="font-family: 'Playfair Display', serif; color: #2d5016;">
+                    Our Services
+                </h2>
+                <p class="lead text-muted">Comprehensive solutions for all your gardening needs</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="service-icon mb-3" style="font-size: 3.5rem;">🌱</div>
+                        <h5 class="fw-bold mb-3">Premium Seed Collection</h5>
+                        <p class="text-muted">Carefully selected, high-germination seeds from trusted suppliers worldwide.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="service-icon mb-3" style="font-size: 3.5rem;">📦</div>
+                        <h5 class="fw-bold mb-3">Fast Shipping</h5>
+                        <p class="text-muted">Quick and secure delivery to your doorstep with proper packaging.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="service-icon mb-3" style="font-size: 3.5rem;">📚</div>
+                        <h5 class="fw-bold mb-3">Gardening Guides</h5>
+                        <p class="text-muted">Comprehensive planting guides and expert advice for all skill levels.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="service-icon mb-3" style="font-size: 3.5rem;">💚</div>
+                        <h5 class="fw-bold mb-3">Organic & Non-GMO</h5>
+                        <p class="text-muted">100% organic and non-GMO seeds. Committed to sustainable practices.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="service-icon mb-3" style="font-size: 3.5rem;">🎁</div>
+                        <h5 class="fw-bold mb-3">Bulk Orders</h5>
+                        <p class="text-muted">Special pricing for bulk purchases. Perfect for large-scale projects.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="service-icon mb-3" style="font-size: 3.5rem;">🤝</div>
+                        <h5 class="fw-bold mb-3">Expert Consultation</h5>
+                        <p class="text-muted">Get personalized advice from our gardening experts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4 section-title" style="font-family: 'Playfair Display', serif; color: #2d5016;">
+                        About Green Haven Nursery
+                    </h2>
+                    <p class="lead text-success fst-italic mb-4">Growing together, one seed at a time.</p>
+                    <p class="mb-3">
+                        Green Haven Nursery was founded with a simple mission: to provide gardeners and plant enthusiasts 
+                        with the highest quality seeds while promoting sustainable, organic gardening practices.
+                    </p>
+                    <p class="mb-4">
+                        For over two decades, we've been your trusted partner in creating beautiful gardens and growing fresh, 
+                        healthy produce. Our team of horticulturists carefully selects each variety, ensuring only the best 
+                        seeds make it to your garden.
+                    </p>
+                    <div class="row g-4">
+                        <div class="col-4">
+                            <div class="text-center">
+                                <div class="stat-number display-6 fw-bold text-success">500+</div>
+                                <div class="text-muted">Seed Varieties</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-center">
+                                <div class="stat-number display-6 fw-bold text-success">50K+</div>
+                                <div class="text-muted">Happy Customers</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-center">
+                                <div class="stat-number display-6 fw-bold text-success">20+</div>
+                                <div class="text-muted">Years Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-visual text-center">
+                        <div class="plant-visual" style="font-size: 8rem; animation: plantGrow 3s ease-in-out infinite;">🌳</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="py-5 text-white" style="background: linear-gradient(135deg, #2d5016 0%, #4a7c2a 100%);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3" style="font-family: 'Playfair Display', serif;">
+                    Get In Touch
+                </h2>
+                <p class="lead">We'd love to hear from you. Reach out for any questions or inquiries.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="contact-info">
+                        <div class="d-flex mb-4">
+                            <div class="contact-icon me-3" style="font-size: 2.5rem;">📍</div>
+                            <div>
+                                <h5 class="fw-bold">Visit Us</h5>
+                                <p class="mb-0">123 Garden Lane<br>Green Valley, CA 94000</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-4">
+                            <div class="contact-icon me-3" style="font-size: 2.5rem;">📞</div>
+                            <div>
+                                <h5 class="fw-bold">Call Us</h5>
+                                <p class="mb-0">Phone: (555) 123-4567<br>Fax: (555) 123-4568</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-4">
+                            <div class="contact-icon me-3" style="font-size: 2.5rem;">✉️</div>
+                            <div>
+                                <h5 class="fw-bold">Email Us</h5>
+                                <p class="mb-0">info@greenhavennursery.com<br>support@greenhavennursery.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex">
+                            <div class="contact-icon me-3" style="font-size: 2.5rem;">🕒</div>
+                            <div>
+                                <h5 class="fw-bold">Business Hours</h5>
+                                <p class="mb-0">Mon - Sat: 9:00 AM - 6:00 PM<br>Sunday: 10:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <form class="contact-form bg-white bg-opacity-10 p-4 rounded" style="backdrop-filter: blur(10px);">
+                        <div class="mb-3">
+                            <input type="text" class="form-control form-control-lg" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control form-control-lg" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" class="form-control form-control-lg" placeholder="Your Phone">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control form-control-lg" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-light btn-lg w-100 rounded-pill">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <span style="font-size: 2rem;">🌱</span>
+                        <span class="fw-bold ms-2" style="font-family: 'Playfair Display', serif;">Green Haven</span>
+                    </div>
+                    <p>Your trusted partner in growing beautiful gardens and sustainable futures.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white" style="font-size: 1.5rem;"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white" style="font-size: 1.5rem;"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white" style="font-size: 1.5rem;"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white" style="font-size: 1.5rem;"><i class="bi bi-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="#gallery" class="text-white-50 text-decoration-none">Gallery</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none">Services</a></li>
+                        <li><a href="#about" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="#contact" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Vegetables</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Flowers</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Herbs</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Fruits</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Trees</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">Newsletter</h5>
+                    <p class="text-white-50">Subscribe to get gardening tips and special offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-success" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-white-50">
+            <div class="text-center">
+                <p class="mb-0 text-white-50">&copy; 2024 Green Haven Nursery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="loginModalLabel" style="color: #2d5016;">
+                        <i class="bi bi-person-circle me-2"></i>Login to Your Account
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 rounded-pill py-2">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Don't have an account? 
+                            <a href="#" class="text-success fw-bold" data-bs-toggle="modal" data-bs-target="#signupModal" data-bs-dismiss="modal">Sign Up</a>
+                        </p>
+                        <a href="#" class="text-muted small">Forgot Password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="signupModalLabel" style="color: #2d5016;">
+                        <i class="bi bi-person-plus me-2"></i>Create New Account
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName" required placeholder="John Doe">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="signupEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPhone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="signupPhone" required placeholder="+91 1234567890">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword" required placeholder="Create a password" minlength="6">
+                            <small class="text-muted">Minimum 6 characters</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupConfirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="signupConfirmPassword" required placeholder="Confirm password">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                I agree to the <a href="#" class="text-success">Terms & Conditions</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 rounded-pill py-2">
+                            <i class="bi bi-person-plus me-2"></i>Create Account
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Already have an account? 
+                            <a href="#" class="text-success fw-bold" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Login</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="cartModalLabel" style="color: #2d5016;">
+                        <i class="bi bi-cart3 me-2"></i>Shopping Cart
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems" class="cart-items">
+                        <!-- Cart items will be dynamically added here -->
+                    </div>
+                    <div class="cart-summary border-top pt-3 mt-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-bold">Subtotal:</span>
+                            <span class="fw-bold" id="cartSubtotal">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping:</span>
+                            <span id="cartShipping">Free</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="fw-bold fs-5">Total:</span>
+                            <span class="fw-bold fs-5 text-success" id="cartTotal">₹0</span>
+                        </div>
+                        <button class="btn btn-success w-100 rounded-pill py-2" id="checkoutBtn">
+                            <i class="bi bi-credit-card me-2"></i>Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="profileModalLabel" style="color: #2d5016;">
+                        <i class="bi bi-person-circle me-2"></i>My Profile
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3" style="font-size: 4rem;">👤</div>
+                        <h4 class="fw-bold mb-1" id="profileName">User Name</h4>
+                        <p class="text-muted mb-0" id="profileEmail">user@email.com</p>
+                    </div>
+                    <div class="card border-0 bg-light">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-envelope me-2 text-success"></i>
+                                    <strong>Email:</strong>
+                                </div>
+                                <p class="mb-0 ms-4" id="profileEmailDetail">-</p>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-telephone me-2 text-success"></i>
+                                    <strong>Phone:</strong>
+                                </div>
+                                <p class="mb-0 ms-4" id="profilePhone">-</p>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-calendar me-2 text-success"></i>
+                                    <strong>Member Since:</strong>
+                                </div>
+                                <p class="mb-0 ms-4" id="profileAccountAge">-</p>
+                            </div>
+                            <div id="profileStats"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div class="modal fade" id="ordersModal" tabindex="-1" aria-labelledby="ordersModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="ordersModalLabel" style="color: #2d5016;">
+                        <i class="bi bi-bag me-2"></i>My Orders
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="ordersList">
+                        <!-- Orders will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+        }
+    }
+    </script>
+    <!-- Custom JS -->
+    <script src="script.js" type="module"></script>
+</body>
+</html>
